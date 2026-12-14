@@ -43,3 +43,9 @@ endif()
 if(has_march_native)
   target_compile_options(polyfetch PRIVATE $<$<CONFIG:Release>:-march=native>)
 endif()
+
+# Tests: ctest --test-dir build, after building. Turn off with -DBUILD_TESTING=OFF.
+include(CTest)
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
